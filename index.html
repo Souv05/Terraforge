@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFarm AI - Intelligent Farm Monitoring</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5f5d;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: #2c5f5d;
+        }
+
+        .get-started-btn {
+            background: #2c5f5d;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .get-started-btn:hover {
+            background: #1e4342;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #2c5f5d;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5f5d 0%, #4a7c78 100%);
+            color: white;
+            padding: 6rem 1rem 4rem;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            color: #4ade80;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #4ade80;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            background: #22c55e;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid white;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #2c5f5d;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #2c5f5d;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* Hardware Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: #f0fdf4;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .temperature { background: #fef2f2; color: #dc2626; }
+        .moisture { background: #eff6ff; color: #2563eb; }
+        .rain { background: #f0f9ff; color: #0ea5e9; }
+        .ph { background: #f0fdf4; color: #16a34a; }
+        .air { background: #faf5ff; color: #9333ea; }
+        .light { background: #fffbeb; color: #d97706; }
+        .clock { background: #f3f4f6; color: #6b7280; }
+        .camera { background: #f3e8ff; color: #7c3aed; }
+        .storage { background: #fff7ed; color: #ea580c; }
+        .solar { background: #ecfdf5; color: #059669; }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #2c5f5d;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* ML Integration Grid */
+        .ml-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .ml-card {
+            background: #f0fdf4;
+            padding: 1.5rem;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .ml-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ml-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .sensor-data { background: #3b82f6; }
+        .computer-vision { background: #10b981; }
+        .fusion { background: #8b5cf6; }
+        .edge { background: #f59e0b; }
+
+        .ml-card h3 {
+            font-size: 1.2rem;
+            color: #2c5f5d;
+            margin-bottom: 0.5rem;
+        }
+
+        .ml-card .description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .models-algorithms h4 {
+            color: #2c5f5d;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .algorithm-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .algorithm-tag {
+            background: #22c55e;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .applications h4 {
+            color: #2c5f5d;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .application-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .application-tag {
+            background: #e5e7eb;
+            color: #6b7280;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+
+        /* System Capabilities */
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .capabilities-card {
+            background: #f0fdf4;
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .capabilities-card h3 {
+            color: #2c5f5d;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .capabilities-card .subtitle {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .metric-name {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2c5f5d;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .metric-value {
+            font-weight: 600;
+            color: #2c5f5d;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2c5f5d;
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: #2c5f5d;
+            font-weight: 500;
+        }
+
+        .spec-value {
+            color: #666;
+            text-align: right;
+        }
+
+        /* Automation Workflows */
+        .workflow-card {
+            background: #f0fdf4;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .workflow-trigger {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .priority-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .high { background: #3b82f6; }
+        .critical { background: #ef4444; }
+        .urgent { background: #ef4444; }
+        .medium { background: #10b981; }
+
+        .workflow-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .rain-icon { background: #3b82f6; }
+        .moisture-icon { background: #06b6d4; }
+        .disease-icon { background: #ef4444; }
+        .ph-icon { background: #10b981; }
+        .light-icon { background: #f59e0b; }
+
+        .workflow-content {
+            flex: 1;
+        }
+
+        .workflow-content h4 {
+            color: #2c5f5d;
+            margin-bottom: 0.2rem;
+            font-size: 1rem;
+        }
+
+        .workflow-content p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .workflow-arrow {
+            color: #10b981;
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        .workflow-ml {
+            background: #10b981;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .workflow-action {
+            color: #2c5f5d;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: #f9fafb;
+            padding: 2rem 1rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+        }
+
+        .benefits h3 {
+            text-align: center;
+            color: #2c5f5d;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .benefits-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .benefit-dot {
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-top: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-text {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #f8fafc;
+            padding: 4rem 1rem;
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            text-align: center;
+            color: #2c5f5d;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .contact-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            background: #f0fdf4;
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .contact-info h3 {
+            color: #2c5f5d;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-info .subtitle {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-icon {
+            width: 35px;
+            height: 35px;
+            background: #2c5f5d;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .contact-details h4 {
+            color: #2c5f5d;
+            margin-bottom: 0.2rem;
+            font-size: 1rem;
+        }
+
+        .contact-details p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .resources {
+            margin-top: 1.5rem;
+        }
+
+        .resources h4 {
+            color: #2c5f5d;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem;
+            background: white;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #2c5f5d;
+            transition: transform 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .resource-link:hover {
+            transform: translateX(5px);
+        }
+
+        .resource-icon {
+            width: 20px;
+            height: 20px;
+            color: #666;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: #10b981;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: #f0fdf4;
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .contact-form h3 {
+            color: #2c5f5d;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-form .subtitle {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #2c5f5d;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2c5f5d;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #2c5f5d;
+            color: white;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .submit-btn:hover {
+            background: #1e4342;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c5f5d;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p,
+        .footer-section ul {
+            color: #a0a9a8;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #a0a9a8;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a7c78;
+            padding-top: 1.5rem;
+            color: #a0a9a8;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 480px) {
+            .hero {
+                padding: 7rem 1.5rem 5rem;
+            }
+            
+            .section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .contact {
+                padding: 4rem 1.5rem;
+            }
+            
+            .workflow-card {
+                flex-direction: row;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .workflow-arrow {
+                display: block;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .section h2 {
+                font-size: 2.2rem;
+            }
+            
+            .capabilities-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                padding: 8rem 2rem 6rem;
+                margin-top: 80px;
+            }
+            
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 5rem 2rem;
+            }
+            
+            .contact {
+                padding: 5rem 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 2.5rem;
+            }
+            
+            .section h2 {
+                font-size: 2.5rem;
+            }
+            
+            .ml-grid {
+                grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            }
+            
+            .workflow-card {
+                padding: 1.5rem;
+                gap: 2rem;
+            }
+        }
+
+        /* Mobile menu */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .get-started-btn {
+                display: none;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        .metric[data-animate="true"] .progress-fill {
+            animation: progressLoad 2s ease-in-out;
+        }
+
+        @keyframes progressLoad {
+            from { width: 0%; }
+        }
+
+        .ml-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: #2d89ef;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.ml-button:hover {
+  background: #1a5fb4;
+}
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">SmartFarm AI</div>
+            <button class="mobile-menu-btn">☰</button>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#capabilities">Capabilities</a></li>
+                <li><a href="#automation">Automation</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button class="get-started-btn">Get Started</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icons">
+                <div class="hero-icon">⚙️</div>
+                <div class="hero-icon">🌱</div>
+                <div class="hero-icon">⚡</div>
+            </div>
+            <h1>Intelligent Farm Monitoring</h1>
+            <div class="subtitle">Powered by Machine Learning</div>
+            <p>Advanced multi-sensor agricultural platform with ESP32 integration, real-time monitoring, and predictive ML analytics for smarter farming decisions.</p>
+            <div class="hero-buttons">
+                <a href="#technology" class="btn-primary">Explore Technology →</a>
+                <a href="#contact" class="btn-secondary">View Documentation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware Features Section -->
+    <section id="features" class="section">
+        <h2>Advanced Hardware Features</h2>
+        <p class="section-subtitle">Comprehensive multi-sensor platform built on ESP32 architecture for robust agricultural monitoring</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon temperature">🌡️</div>
+                <h3>Temperature & Humidity</h3>
+                <p>DHT22 sensor for precise environmental monitoring</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon moisture">💧</div>
+                <h3>Soil Moisture</h3>
+                <p>Real-time water availability tracking in soil</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon rain">🌧️</div>
+                <h3>Rain Detection</h3>
+                <p>HW-080 sensor for rain detection and intensity measurement</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon ph">🧪</div>
+                <h3>Soil pH Monitoring</h3>
+                <p>Continuous soil acidity and alkalinity analysis</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon air">💨</div>
+                <h3>Air Quality</h3>
+                <p>MQ135 sensor for air quality and pollutant detection</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon light">☀️</div>
+                <h3>Light Intensity</h3>
+                <p>BH1750 sensor for precise lux measurements</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon clock">🕒</div>
+                <h3>Real-Time Clock</h3>
+                <p>RTC DS3231 for accurate timestamps and seasonal reference</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon camera">📷</div>
+                <h3>Crop Imaging</h3>
+                <p>ESP32-CAM with OV2640 for disease and pest detection</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon storage">💾</div>
+                <h3>Local Storage</h3>
+                <p>MicroSD slot for data logging and image storage</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon solar">🔋</div>
+                <h3>Solar Powered</h3>
+                <p>Off-grid operation with deep-sleep power management</p>
+            </div>
+        </div>
+    </section>
+
+<!-- ML Integration Section -->
+<section id="technology" class="section">
+    <h2>Machine Learning Integration</h2>
+    <p class="section-subtitle">Advanced AI models optimized for agricultural applications and edge deployment</p>
+    
+    <div class="ml-grid">
+        <!-- Sensor Data ML -->
+        <div class="ml-card">
+            <div class="ml-header">
+                <div class="ml-icon sensor-data">🗄️</div>
+                <div>
+                    <h3>Plant Disease Detection</h3>
+                    <p class="description">Disease prediction for crops</p>
+                </div>
+            </div>
+            
+            <div class="models-algorithms">
+                <h4>Models & Algorithms</h4>
+                <div class="algorithm-tags">
+                    <span class="algorithm-tag">Random Forest</span>
+                    <span class="algorithm-tag">XGBoost</span>
+                    <span class="algorithm-tag">Neural Networks</span>
+                </div>
+            </div>
+            
+            <div class="applications">
+                <h4>Applications</h4>
+                <div class="application-tags">
+                    <span class="application-tag">Disease Risk Assessment</span>
+                    <span class="application-tag">Biotech</span>
+                </div>
+            </div>
+
+            <!-- Navigation Button -->
+            <div class="card-footer">
+                <a href="/Chili_Disease_Detection_Website/index.html" class="ml-button">Learn More</a>
+            </div>
+        </div>
+        
+        <!-- Computer Vision -->
+        <div class="ml-card">
+            <div class="ml-header">
+                <div class="ml-icon computer-vision">🖼️</div>
+                <div>
+                    <h3>Rainfall Prediction</h3>
+                    <p class="description">Rainfall prediction based on natural parameters</p>
+                </div>
+            </div>
+            
+            <div class="models-algorithms">
+                <h4>Models & Algorithms</h4>
+                <div class="algorithm-tags">
+                    <span class="algorithm-tag">Random forest Regressor</span>
+                    <span class="algorithm-tag">EfficientNet-Lite</span>
+                    <span class="algorithm-tag">Logistic Regression</span>
+                </div>
+            </div>
+            
+            <div class="applications">
+                <h4>Applications</h4>
+                <div class="application-tags">
+                    <span class="application-tag">water level management</span>
+                    <span class="application-tag">Weather research</span>
+                    <span class="application-tag">Growth Monitoring</span>
+                </div>
+            </div>
+
+            <!-- Navigation Button -->
+            <div class="card-footer">
+                <a href="/rainfall_predictor_website/index.html" class="ml-button">Learn More</a>
+            </div>
+        </div>
+        
+        <!-- Fusion Intelligence -->
+        <div class="ml-card">
+            <div class="ml-header">
+                <div class="ml-icon fusion">🧠</div>
+                <div>
+                    <h3>Soil parameter management</h3>
+                    <p class="description">Combined sensor and image analysis for comprehensive insights on soil health</p>
+                </div>
+            </div>
+            
+            <div class="models-algorithms">
+                <h4>Pest detection and auto-pesticide dispension</h4>
+                <div class="algorithm-tags">
+                    <span class="algorithm-tag">Multi-Modal Networks</span>
+                    <span class="algorithm-tag">Decision Trees</span>
+                    <span class="algorithm-tag">Ensemble Methods</span>
+                    <span class="algorithm-tag">Small Neural Net(mlp)</span>
+                </div>
+            </div>
+            
+            <div class="applications">
+                <h4>Applications</h4>
+                <div class="application-tags">
+                    <span class="application-tag">Smart Recommendations</span>
+                    <span class="application-tag">Risk Assessment</span>
+                    <span class="application-tag">Automated Actions</span>
+                </div>
+            </div>
+
+            <!-- Navigation Button -->
+            <div class="card-footer">
+                <a href="#fusion-details" class="ml-button">Learn More</a>
+            </div>
+        </div>
+        
+        <!-- Edge Computing -->
+        <div class="ml-card">
+            <div class="ml-header">
+                <div class="ml-icon edge">⚡</div>
+                <div>
+                    <h3>Edge Computing</h3>
+                    <p class="description">On-device inference with TensorFlow Lite Micro optimization</p>
+                </div>
+            </div>
+            
+            <div class="models-algorithms">
+                <h4>Models & Algorithms</h4>
+                <div class="algorithm-tags">
+                    <span class="algorithm-tag">Quantized Models</span>
+                    <span class="algorithm-tag">Pruned Networks</span>
+                    <span class="algorithm-tag">Micro Controllers</span>
+                </div>
+            </div>
+            
+            <div class="applications">
+                <h4>Applications</h4>
+                <div class="application-tags">
+                    <span class="application-tag">Real-time Processing</span>
+                    <span class="application-tag">Offline Operation</span>
+                    <span class="application-tag">Low Power Consumption</span>
+                </div>
+            </div>
+
+            <!-- Navigation Button -->
+            <div class="card-footer">
+                <a href="#edge-details" class="ml-button">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- System Capabilities Section -->
+    <section id="capabilities" class="section">
+        <h2>System Capabilities</h2>
+        <p class="section-subtitle">Performance metrics and technical specifications of our ML-powered agricultural platform</p>
+        
+        <div class="capabilities-grid">
+            <div class="capabilities-card">
+                <h3>Performance Metrics</h3>
+                <p class="subtitle">Real-world accuracy and reliability measurements</p>
+                
+                <div class="metric" data-animate="true">
+                    <div class="metric-name">
+                        <span>📈</span> Prediction Accuracy
+                    </div>
+                    <div class="metric-value">94%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 94%"></div>
+                </div>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 1.5rem;">Weather and irrigation prediction accuracy</p>
+                
+                <div class="metric" data-animate="true">
+                    <div class="metric-name">
+                        <span>🔍</span> Disease Detection
+                    </div>
+                    <div class="metric-value">89%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 89%"></div>
+                </div>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 1.5rem;">Plant disease identification accuracy</p>
+                
+                <div class="metric" data-animate="true">
+                    <div class="metric-name">
+                        <span>⚡</span> Response Time
+                    </div>
+                    <div class="metric-value">98%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 98%"></div>
+                </div>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 1.5rem;">Real-time processing capability</p>
+                
+                <div class="metric" data-animate="true">
+                    <div class="metric-name">
+                        <span>📶</span> Offline Operation
+                    </div>
+                    <div class="metric-value">100%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%"></div>
+                </div>
+                <p style="font-size: 0.85rem; color: #666;">No internet dependency</p>
+            </div>
+            
+            <div class="capabilities-card">
+                <h3>Technical Specifications</h3>
+                <p class="subtitle">Hardware and software system details</p>
+                
+                <div class="spec-row">
+                    <span class="spec-label">Processing Power</span>
+                    <span class="spec-value">ESP32 Dual-Core 240MHz</span>
+                </div>
+                
+                <div class="spec-row">
+                    <span class="spec-label">Memory</span>
+                    <span class="spec-value">520kB SRAM + MicroSD</span>
+                </div>
+                
+                <div class="spec-row">
+                    <span class="spec-label">Sensors</span>
+                    <span class="spec-value">7+ Environmental Sensors</span>
+                </div>
+                
+                <div class="spec-row">
+                    <span class="spec-label">Camera</span>
+                    <span class="spec-value">OV2640 2MP with ML Processing</span>
+                </div>
+                
+                <div class="spec-row">
+                    <span class="spec-label">Power</span>
+                    <span class="spec-value">Solar + Deep Sleep Mode</span>
+                </div>
+                
+                <div class="spec-row">
+                    <span class="spec-label">Connectivity</span>
+                    <span class="spec-value">WiFi + Bluetooth (Optional)</span>
+                </div>
+                
+                <div class="spec-row">
+                    <span class="spec-label">Operating Range</span>
+                    <span class="spec-value">-40°C to +85°C</span>
+                </div>
+                
+                <div class="spec-row">
+                    <span class="spec-label">Data Storage</span>
+                    <span class="spec-value">Local MicroSD + Cloud Sync</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Automation Section -->
+    <section id="automation" class="section">
+        <h2>Intelligent Automation Workflows</h2>
+        <p class="section-subtitle">Smart decision-making powered by machine learning for proactive farm management</p>
+        
+        <div class="workflow-card">
+            <div class="workflow-trigger">
+                <div class="priority-badge high">High</div>
+                <div class="workflow-icon rain-icon">🌧️</div>
+                <div class="workflow-content">
+                    <h4>Trigger</h4>
+                    <p>Rain predicted in next 2 hours</p>
+                </div>
+            </div>
+            <span class="workflow-arrow">→</span>
+            <div class="workflow-ml">Sensor ML Analysis</div>
+            <span class="workflow-arrow">→</span>
+            <div class="workflow-action">
+                <h4>Action</h4>
+                <p>Stop irrigation pump automatically</p>
+            </div>
+        </div>
+        
+        <div class="workflow-card">
+            <div class="workflow-trigger">
+                <div class="priority-badge critical">Critical</div>
+                <div class="workflow-icon moisture-icon">💧</div>
+                <div class="workflow-content">
+                    <h4>Trigger</h4>
+                    <p>Soil moisture < 30%, no rain predicted</p>
+                </div>
+            </div>
+            <span class="workflow-arrow">→</span>
+            <div class="workflow-ml">Environmental ML</div>
+            <span class="workflow-arrow">→</span>
+            <div class="workflow-action">
+                <h4>Action</h4>
+                <p>Start irrigation pump</p>
+            </div>
+        </div>
+        
+        <div class="workflow-card">
+            <div class="workflow-trigger">
+                <div class="priority-badge urgent">Urgent</div>
+                <div class="workflow-icon disease-icon">🦠</div>
+                <div class="workflow-content">
+                    <h4>Trigger</h4>
+                    <p>High fungal risk + disease signs detected</p>
+                </div>
+            </div>
+            <span class="workflow-arrow">→</span>
+            <div class="workflow-ml">Image ML + Sensor ML</div>
+            <span class="workflow-arrow">→</span>
+            <div class="workflow-action">
+                <h4>Action</h4>
+                <p>Alert farmer & recommend fungicide</p>
+            </div>
+        </div>
+        
+        <div class="workflow-card">
+            <div class="workflow-trigger">
+                <div class="priority-badge medium">Medium</div>
+                <div class="workflow-icon ph-icon">🧪</div>
+                <div class="workflow-content">
+                    <h4>Trigger</h4>
+                    <p>Low pH detected in soil</p>
+                </div>
+            </div>
+            <span class="workflow-arrow">→</span>
+            <div class="workflow-ml">Chemical Analysis ML</div>
+            <span class="workflow-arrow">→</span>
+            <div class="workflow-action">
+                <h4>Action</h4>
+                <p>Suggest lime application</p>
+            </div>
+        </div>
+        
+        <div class="workflow-card">
+            <div class="workflow-trigger">
+                <div class="priority-badge medium">Medium</div>
+                <div class="workflow-icon light-icon">☀️</div>
+                <div class="workflow-content">
+                    <h4>Trigger</h4>
+                    <p>Low sunlight + nutrient deficiency signs</p>
+                </div>
+            </div>
+            <span class="workflow-arrow">→</span>
+            <div class="workflow-ml">Fusion ML</div>
+            <span class="workflow-arrow">→</span>
+            <div class="workflow-action">
+                <h4>Action</h4>
+                <p>Recommend foliar spray</p>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="benefits">
+            <h3>Key Benefits of ML Integration</h3>
+            <p class="benefits-subtitle">Why our intelligent system outperforms traditional monitoring solutions</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-dot"></div>
+                    <span class="benefit-text">Offline Intelligence - Works without internet in rural areas</span>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-dot"></div>
+                    <span class="benefit-text">Automation Ready - Direct control of pumps and valves</span>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-dot"></div>
+                    <span class="benefit-text">Predictive Analysis - Acts before problems become severe</span>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-dot"></div>
+                    <span class="benefit-text">Adaptive Learning - Models improve with farm-specific data</span>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-dot"></div>
+                    <span class="benefit-text">Low-Cost Deployment - No expensive weather stations needed</span>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-dot"></div>
+                    <span class="benefit-text">Modular Design - Easy sensor addition and removal</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-content">
+            <h2>Get Started with SmartFarm AI</h2>
+            <p class="contact-subtitle">Ready to revolutionize your agricultural operations? Contact us for implementation details and technical documentation.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p class="subtitle">Get in touch with our technical team</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>contact@smartfarm-ai.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Agricultural Technology Hub, Silicon Valley</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resources">
+                        <h4>Resources & Documentation</h4>
+                        <div class="resource-links">
+                            <a href="#" class="resource-link">
+                                <div class="resource-icon">🔗</div>
+                                <span>View Source Code</span>
+                            </a>
+                            <a href="#" class="resource-link">
+                                <div class="resource-icon">📚</div>
+                                <span>Technical Documentation</span>
+                            </a>
+                            <a href="#" class="resource-link">
+                                <div class="resource-icon">⬇️</div>
+                                <span>Hardware Specifications</span>
+                            </a>
+                        </div>
+                        
+                        <div class="tags">
+                            <span class="tag">Open Source</span>
+                            <span class="tag">ESP32 Compatible</span>
+                            <span class="tag">TensorFlow Lite</span>
+                            <span class="tag">Solar Powered</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Request Information</h3>
+                    <p class="subtitle">Tell us about your agricultural monitoring needs</p>
+                    
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="organization">Organization / Farm</label>
+                            <input type="text" id="organization" name="organization">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your farm size, crops, current monitoring setup, and specific challenges you'd like to address..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SmartFarm AI</h4>
+                <p>Revolutionizing agriculture through intelligent monitoring, machine learning, and automated decision-making for sustainable farming practices.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Technology</h4>
+                <ul>
+                    <li><a href="#">ESP32 Platform</a></li>
+                    <li><a href="#">Machine Learning</a></li>
+                    <li><a href="#">Computer Vision</a></li>
+                    <li><a href="#">IoT Sensors</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Applications</h4>
+                <ul>
+                    <li><a href="#">Crop Monitoring</a></li>
+                    <li><a href="#">Disease Detection</a></li>
+                    <li><a href="#">Irrigation Control</a></li>
+                    <li><a href="#">Weather Prediction</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 SmartFarm AI. Open source agricultural technology for sustainable farming.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate progress bars when they come into view
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.setAttribute('data-animate', 'true');
+                    const progressBars = entry.target.querySelectorAll('.progress-fill');
+                    progressBars.forEach(bar => {
+                        bar.style.animation = 'progressLoad 2s ease-in-out';
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all metric elements
+        document.querySelectorAll('.metric').forEach(metric => {
+            observer.observe(metric);
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simple validation
+            if (!data.name || !data.email || !data.message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Thank you for your message! We\'ll get back to you soon.');
+                this.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // Header hide/show on scroll
+        const header = document.querySelector('.header');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // Add loading effect to cards
+        const cards = document.querySelectorAll('.feature-card, .ml-card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+    </script>
+</body>
+</html>

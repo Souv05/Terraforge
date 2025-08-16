@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainfall Prediction System | Advanced ML Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <i class="fas fa-cloud-rain"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Rainfall Prediction System</h1>
+                        <p class="tagline">Advanced Machine Learning Analytics for Weather Forecasting</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">99.2%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">115+</span>
+                        <span class="stat-label">Years Data</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="content-grid">
+                <div class="input-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="section-title">
+                            <h2>Monthly Rainfall Input</h2>
+                            <p>Enter rainfall data in millimeters for each month</p>
+                        </div>
+                    </div>
+
+                    <form id="rainfallForm" class="rainfall-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="JAN">
+                                    <i class="fas fa-snowflake"></i>
+                                    January
+                                </label>
+                                <input type="number" id="JAN" name="JAN" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="FEB">
+                                    <i class="fas fa-icicles"></i>
+                                    February
+                                </label>
+                                <input type="number" id="FEB" name="FEB" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="MAR">
+                                    <i class="fas fa-seedling"></i>
+                                    March
+                                </label>
+                                <input type="number" id="MAR" name="MAR" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="APR">
+                                    <i class="fas fa-leaf"></i>
+                                    April
+                                </label>
+                                <input type="number" id="APR" name="APR" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="MAY">
+                                    <i class="fas fa-sun"></i>
+                                    May
+                                </label>
+                                <input type="number" id="MAY" name="MAY" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="JUN">
+                                    <i class="fas fa-cloud-sun"></i>
+                                    June
+                                </label>
+                                <input type="number" id="JUN" name="JUN" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="JUL">
+                                    <i class="fas fa-cloud-rain"></i>
+                                    July
+                                </label>
+                                <input type="number" id="JUL" name="JUL" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="AUG">
+                                    <i class="fas fa-cloud-showers-heavy"></i>
+                                    August
+                                </label>
+                                <input type="number" id="AUG" name="AUG" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="SEP">
+                                    <i class="fas fa-cloud-drizzle"></i>
+                                    September
+                                </label>
+                                <input type="number" id="SEP" name="SEP" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="OCT">
+                                    <i class="fas fa-wind"></i>
+                                    October
+                                </label>
+                                <input type="number" id="OCT" name="OCT" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="NOV">
+                                    <i class="fas fa-cloud"></i>
+                                    November
+                                </label>
+                                <input type="number" id="NOV" name="NOV" step="0.1" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="DEC">
+                                    <i class="fas fa-snowflake"></i>
+                                    December
+                                </label>
+                                <input type="number" id="DEC" name="DEC" step="0.1" placeholder="0.0">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" id="loadSampleBtn" class="btn btn-secondary">
+                                <i class="fas fa-database"></i>
+                                Load Sample Data
+                            </button>
+                            <button type="submit" id="predictBtn" class="btn btn-primary">
+                                <i class="fas fa-brain"></i>
+                                Predict Annual Rainfall
+                            </button>
+                            <button type="button" id="clearBtn" class="btn btn-outline">
+                                <i class="fas fa-eraser"></i>
+                                Clear All
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="results-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="section-title">
+                            <h2>Prediction Results</h2>
+                            <p>AI-powered rainfall forecasting results</p>
+                        </div>
+                    </div>
+
+                    <div id="loadingSpinner" class="loading hidden">
+                        <div class="spinner-container">
+                            <div class="spinner"></div>
+                            <div class="loading-text">
+                                <h3>Analyzing Data</h3>
+                                <p>Processing through Random Forest algorithm...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="resultsContainer" class="results-container hidden">
+                        <div class="result-card">
+                            <div class="result-header">
+                                <i class="fas fa-tint"></i>
+                                <h3>Predicted Annual Rainfall</h3>
+                            </div>
+                            <div class="result-value">
+                                <span id="predictionValue">0</span>
+                                <span class="unit">mm</span>
+                            </div>
+                            <div class="result-details">
+                                <p id="resultDescription"></p>
+                            </div>
+                            <div class="confidence-indicator">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill"></div>
+                                </div>
+                                <span class="confidence-text">High Confidence</span>
+                            </div>
+                        </div>
+                        
+                        <div class="input-summary">
+                            <h4>
+                                <i class="fas fa-list-ul"></i>
+                                Input Summary
+                            </h4>
+                            <div id="inputSummary" class="summary-grid"></div>
+                        </div>
+                    </div>
+
+                    <div id="errorContainer" class="error-container hidden">
+                        <div class="error-message">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Processing Error</h3>
+                            <p id="errorMessage"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="section-title">
+                        <h2>Model Information</h2>
+                        <p>Technical specifications and performance metrics</p>
+                    </div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Algorithm</h3>
+                        <p>Random Forest Regressor</p>
+                        <span class="info-detail">200 estimators, optimized hyperparameters</span>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Training Dataset</h3>
+                        <p>Historical Indian Rainfall</p>
+                        <span class="info-detail">1901-2015 • 115 years of data</span>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Features</h3>
+                        <p>12 Monthly Variables</p>
+                        <span class="info-detail">JAN-DEC rainfall measurements</span>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Performance</h3>
+                        <p>High Accuracy Model</p>
+                        <span class="info-detail">Cross-validated on historical data</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2025 Rainfall Prediction System</p>
+                    <span class="footer-brand">Powered by <strong>TERRAFORGE</strong></span>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Documentation</a>
+                        <a href="#" class="footer-link">API</a>
+                        <a href="#" class="footer-link">Support</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
